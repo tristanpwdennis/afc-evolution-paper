@@ -1,0 +1,29 @@
+taxon	cohort_long_name	cohort_code	n_samples	Description	collection_years
+farauti_8	farauti_8	FA8	8	Single species cohort of An. farauti 8 from PNG	1998
+farauti_ss	farauti_ss-AUNT	FNT	30	Northern Territory, Australia	1990–2007 (1 unknown)
+farauti_ss	farauti_ss-Bou	FBO	10	Bougainville, PNG. Geographically part of the Solomon Archipelago.	1999
+farauti_ss	farauti_ss-Gua	FGU	19	Guadalcanal, Solomon Islands	1985–2018
+farauti_ss	farauti_ss-MBA	FMB	19	Milne Bay Province, PNG	1998
+farauti_ss	farauti_ss-MK	FMK	5	Makira-Ulawa, Solomon Islands	unknown
+farauti_ss	farauti_ss-MRL	FMS	19	Manus Island, PNG	2019
+farauti_ss	farauti_ss-NPP	FNP	25	Northern Papuan Peninsula, PNG	1996
+farauti_ss	farauti_ss-QLD-Mainland	FQD	45	Queensland mainland, Australia	1991–2021
+farauti_ss	farauti_ss-SPP	FSP	20	Southern Papuan Peninsula, PNG	1994–1998
+farauti_ss	farauti_ss-TSI-sNG	FTS	63	Torres Strait Islands to the northern extent of the Fly River Delta, PNG	1990–2012
+farauti_ss	farauti_ss-Van	FVA	9	Vanuatu	2008
+farauti_ss	farauti_ss-WP	FWP	9	Western Province, Solomon Islands	2023
+farauti_ss	farauti_ss-nNG	FNG	6	Northern PNG	1993–1995
+farauti_ss	nNG-contemporary	FNC	30	Contemporary samples from Northern PNG (Madang)	2017–2023
+hinesorum	hinesorum-Bou	HBO	11	Bougainville, PNG. Geographically part of the Solomon Archipelago.	1999
+hinesorum	hinesorum-Gua	HGU	13	Guadalcanal, Solomon Islands	2018 (1 unknown)
+hinesorum	hinesorum-PP	HPP	24	Papuan Peninsula, PNG	1996–1998
+hinesorum	hinesorum-QLD	HQD	17	Queensland mainland, Australia	1999–2000 (2 unknown)
+hinesorum	hinesorum-WP	HWP	32	Western Province, Solomon Islands	2016–2023
+hinesorum	hinesorum-sPNG	HSP	16	Southern PNG (Western Province)	1992
+hinesorum	hinesorum-unassigned	HUN	13	An. hinesorum, PNG, location unknown	unknown
+irenicus	irenicus	IRE	11	Single species cohort of An irenicus, Guadalcanal. 	2018
+oreios	oreios-ID	OIN	11	HIghland Papua Province, Indonesia	1998
+oreios	q-oreios-highlands	OHI	22	Southern Highlands, PNG	1994–1998
+oreios	q-oreios-nPNG	ONG	16	Northern PNG	1993–1999
+punctulatus	punctulatus	PUN	6	Single-cohort (outgroup) of An. punctulatus samples from Guadalcanal and Bougainville	1998 (1 unknown)
+torresiensis	torresiensis	TOR	16	Single species cohort of An. torresiensis from Australia	1999–2004

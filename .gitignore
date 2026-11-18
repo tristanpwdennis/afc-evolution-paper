@@ -1,0 +1,40 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv*/
+
+# Scheduler logs
+logs/
+slurm-*.out
+*.err
+*.out
+*.log
+
+# Data, intermediate results and figures are not versioned
+data/
+figures/
+results_cache/
+*.zarr/
+*.rds
+*.npy
+*.trees
+*.vcf.gz
+*.tbi
+
+# Editor / agent state
+.claude/
+.DS_Store
+
+# Script files written out by the %%writefile cells of the pipeline notebooks.
+# The notebooks are the source of truth; work/cohort_labels.py is the one
+# hand-maintained module.
+work/**/*.py
+work/**/*.sh
+work/**/*.sbatch
+work/**/*.R
+!work/cohort_labels.py

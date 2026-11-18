@@ -1,0 +1,156 @@
+DEPENDENCIES AND VERSIONS
+A distinct regime of malaria vector evolution in the Pacific (Dennis et al.)
+Analysis code: farauti_complex_evolution
+
+This file lists the software the analysis depends on. Versions come from three
+sources, stated per section so nothing here is a guess:
+  [lock]    resolved versions in pixi.lock (the project environment)
+  [script]  versions named in the batch scripts (module loads, install paths)
+  [install] versions read from the installations used for the paper
+
+To recreate the project environment exactly, use pixi rather than this file:
+    pixi install            # builds the environment from pixi.lock
+pixi.lock pins every package (including all transitive dependencies and builds);
+the lists below are the subset the analysis code actually imports or calls.
+
+Platform: linux-64. Package channel: conda-forge. SLURM cluster for batch jobs.
+
+
+1. PROJECT ENVIRONMENT - PYTHON  [lock]
+---------------------------------------
+Core / population genetics
+  python        3.11.15
+  numpy         2.4.3
+  pandas        3.0.2
+  scipy         1.17.1
+  scikit-allel  1.3.13
+  zarr          2.18.7     (v2 API; pinned <3)
+  numcodecs     0.15.1
+  xarray        2026.4.0
+  dask          2026.3.0
+  numba         0.65.0
+  scikit-learn  1.8.0
+  scikit-bio    0.7.2
+  hmmlearn      0.3.3
+  statsmodels   0.14.6
+  tskit         1.0.2
+  biopython     1.87
+  tqdm          4.67.3
+  requests      2.33.1
+  gcsfs         2026.2.0
+
+Plotting
+  matplotlib      3.10.8
+  seaborn         0.13.2
+  plotly          6.6.0
+  python-kaleido  0.2.1
+  bokeh           3.9.0
+  pillow          12.2.0
+
+Geospatial
+  cartopy              0.25.0
+  shapely              2.1.2
+  pyproj               3.7.2
+  rasterio             1.4.4
+  pyshp                3.0.3
+  GDAL (libgdal-core)  3.12.3
+  PROJ                 9.7.1
+  GEOS                 3.14.1
+
+Notebooks
+  ipykernel   7.2.0
+  ipywidgets  8.1.8
+  nbformat    5.10.4
+  nbconvert   7.17.1
+  rpy2        3.6.7
+
+From PyPI
+  anjl    1.4.0
+  cyvcf2  0.32.1
+  yaspin  3.4.0
+  google  3.0.0
+  cairn   0.1.0      installed as an editable local checkout (path dependency in
+                     pixi.toml); no released version or commit is pinned.
+
+
+2. PROJECT ENVIRONMENT - R  [lock]
+----------------------------------
+  R (r-base)         4.5.3
+  IRkernel           1.3.2
+  tidyverse          2.0.0
+  ggplot2            4.0.2
+  dplyr              1.2.1
+  tidyr              1.3.2
+  readr              2.2.0
+  purrr              1.2.2
+  sf                 1.1-0
+  terra              1.9-11
+  rnaturalearth      1.2.0
+  rnaturalearthdata  1.0.0
+  ggrepel            0.9.8
+  svglite            2.2.2
+  systemfonts        1.3.2
+  jsonlite           2.0.0
+  colorspace         2.1-2
+  igraph             2.3.3
+  ggraph             2.2.2
+  tidygraph          1.3.0
+
+R packages used by the notebooks but NOT pinned in pixi.lock (install separately;
+versions were not recorded):
+  tidyterra     installed from CRAN by `pixi run install-r-extras`  (njt_pca/plot_map)
+  patchwork     (maps/01_build_paleocoastline_panels)
+  dggridR       (feems/generate_swpacific_grid)
+  ape, ggtree   (njt_pca/plot_trees; ggtree is a Bioconductor package)
+
+
+3. SEPARATE PYTHON ENVIRONMENTS
+-------------------------------
+Two groups of notebooks run in their own environments, not the project one.
+
+African comparator data (diversity_stats/malariagen_het_pi.ipynb)  [install]
+  python            3.12.13
+  malariagen_data   15.8.0
+  scikit-allel      1.3.13
+  numpy             2.0.2
+  zarr              2.18.7
+  xarray            2025.3.0
+  dask              2024.8.0
+
+fEEMS (feems/feems_farauti_ss.ipynb, feems/feems_hinesorum_oreios.ipynb)
+  feems, pandas_plink - versions not recorded in this repository (the environment
+  used for the paper is no longer installed).
+
+
+4. EXTERNAL COMMAND-LINE TOOLS
+------------------------------
+Version known
+  MSMC2            2.1.4        [install] bioconda build, used by msmc_pipeline
+  genmap           1.3.0        [install] mappability masks (k = 150)
+  bcftools         1.23.1       [install] MSMC environment (per-sample VCFs)
+  samtools         1.23.1       [install] MSMC environment
+  htslib           1.23.1       [install] MSMC environment
+  bcftools         1.18         [script]  cluster module, admixture_pipeline
+  samtools         1.18         [script]  cluster module, depth histograms
+  PLINK 2          2.00a3.6     [script]  cluster module, admixture / fEEMS inputs
+  BLAST+           2.14.1       [script]  cluster module, olfaction_genes_pipeline
+  ADMIXTURE        1.3.0        [script]  admixture_linux-1.3.0
+  Relate           1.2.4        [install] relate_v1.2.4_x86_64_dynamic
+  TreeMix          1.13         as stated in README.md
+  PLINK            1.9          as stated in README.md
+  Beagle           5.5          as stated in README.md (phasing, upstream of this repo)
+  pixi             0.67.0       [install] environment manager
+
+Pinned by git commit only (no release version)  [install]
+  CLUES2           commit b20dc5d (2025-04-09); RelateToCLUES.py patched locally for
+                   pandas >= 2 (see relate_pipeline.ipynb, step 12)
+  MSMC-IM          commit d7fb1d0 (2025-04-06)
+  msmc-tools       commit 4d1f05f (2026-01-23)
+
+Version not recorded in this repository
+  Dsuite (Dtrios, f-branch, dtools.py)
+  pong
+  WinPCA
+  PHYLIP consense (TreeMix bootstrap consensus)
+  qualimap (bamqc reports read by sample_coverage)
+  veff (variant effect annotation module imported by annotate_contig.py)
